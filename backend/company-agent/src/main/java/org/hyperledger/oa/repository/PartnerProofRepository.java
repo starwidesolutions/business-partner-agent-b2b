@@ -30,4 +30,6 @@ import io.micronaut.data.repository.CrudRepository;
 public interface PartnerProofRepository extends CrudRepository<PartnerProof, UUID> {
 
     List<PartnerProof> findByPartnerId(UUID partnerId);
+
+    List<PartnerProof> findByPartnerIdAndRole(UUID partnerId, String role);
 }
