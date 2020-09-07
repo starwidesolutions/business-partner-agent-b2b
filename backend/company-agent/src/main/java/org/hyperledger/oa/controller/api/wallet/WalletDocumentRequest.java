@@ -29,6 +29,7 @@ import lombok.Data;
 public class WalletDocumentRequest {
     private CredentialType type;
     private Boolean isPublic;
+    private String label;
     @JsonRawValue
     @Schema(example = "{}")
     private JsonNode document;
