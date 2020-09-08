@@ -12,6 +12,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * BPA internal states, never exposed to the outside world.
+ *
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
