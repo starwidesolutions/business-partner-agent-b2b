@@ -42,10 +42,4 @@ public class RuntimeConfig {
 
     @Value("${oagent.web.only}")
     private Boolean webOnly;
-
-    @Value("${oagent.acapy.url}")
-    private String acaPyUrl;
-
-    @Value("${oagent.acapy.apiKey}")
-    private String acaPyApiKey;
 }
