@@ -17,12 +17,7 @@
         >
           <v-icon dark>mdi-chevron-left</v-icon>
         </v-btn>
-        <div v-if="schemaLabel">
-          {{ schemaLabel }}
-        </div>
-        <div v-else>
-          {{ intDoc.type | credentialLabel }}
-        </div>
+        {{ schemaLabel }}
         <v-layout align-end justify-end>
           <v-btn
             v-if="this.id"
@@ -58,7 +53,7 @@
           </v-list-item-content>
           <v-list-item-action>
             <v-switch
-              :disabled="document.type === CredentialTypes.OTHER.name"
+              :disabled="document.type === CredentialTypes.UNKNOWN.type"
               v-model="document.isPublic"
               @change="fieldModified()"
             ></v-switch>
@@ -80,11 +75,13 @@
               </v-list-item-content>
 
               <v-list-item-action>
+                <!-- TODO übergabe der parameter mit schemaId params {type: { type: meinType schemaId: schemaId }}-->
                 <v-btn
                   v-bind="attrs"
                   icon
                   :to="{
                     name: 'RequestVerification',
+
                     params: { documentId: id, type: intDoc.type },
                   }"
                   :disabled="docModified()"
@@ -161,6 +158,7 @@ export default {
     },
   },
   created() {
+    console.log("GET SCHEMA FROM STORE", this.$store.getters.getSchemas);
     if (this.id) {
       EventBus.$emit("title", "Edit Document");
       this.getDocument();
@@ -170,10 +168,10 @@ export default {
       EventBus.$emit("title", "Create new Document");
       this.document.type = this.type;
       this.document.schemaId = this.schemaId;
-      this.document.isPublic =
-        this.document.type === CredentialTypes.PROFILE.name ? true : false;
+      this.document.isPublic = this.isProfile(this.document.type);
       this.isReady = true;
       this.intDoc = { ...this.document };
+      console.log("CREATE NEW DOCUMENT", this.type);
     }
   },
   data: () => {
@@ -193,8 +191,10 @@ export default {
       return this.$store.state.expertMode;
     },
     schemaLabel() {
-      if (this.$store.getters.getSchema(this.schemaId)) {
-        return this.$store.getters.getSchema(this.schemaId).label;
+      if (this.schemaId) {
+        return this.$store.getters.getSchemaById(this.schemaId).label;
+      } else if (this.type) {
+        return this.$store.getters.getSchemaByType(this.type).label;
       } else {
         return null;
       }
@@ -206,7 +206,6 @@ export default {
       this.$axios
         .get(`${this.$apiBaseUrl}/wallet/document/${this.id}`)
         .then((result) => {
-          console.log(result);
           if ({}.hasOwnProperty.call(result, "data")) {
             this.document = result.data;
             this.intDoc = { ...this.document };
@@ -229,6 +228,7 @@ export default {
               ? this.document.documentData.legalName
               : this.document.label,
             type: this.document.type,
+            schemaId: this.document.schemaId,
           })
           .then((res) => {
             console.log(res);
@@ -250,13 +250,16 @@ export default {
 
         // create new document
       } else {
+        const docForSave = {
+          document: this.$refs.doc.intDoc.documentData,
+          label: this.$refs.doc.intDoc.label,
+          isPublic: this.document.isPublic,
+          type: this.type,
+          schemaId: this.schemaId,
+        };
+        console.log("SAVE: ", docForSave);
         this.$axios
-          .post(`${this.$apiBaseUrl}/wallet/document`, {
-            document: this.$refs.doc.intDoc.documentData,
-            label: this.$refs.doc.intDoc.label,
-            isPublic: this.document.isPublic,
-            type: this.type,
-          })
+          .post(`${this.$apiBaseUrl}/wallet/document`, docForSave)
           .then((res) => {
             console.log(res);
             this.isBusy = false;
@@ -293,8 +296,8 @@ export default {
         name: "Wallet",
       });
     },
-    isProfile(docType) {
-      return docType === CredentialTypes.PROFILE.name;
+    isProfile(schemaType) {
+      return !this.schemaId && schemaType === CredentialTypes.PROFILE.type;
     },
     fieldModified() {
       const isModified = Object.keys(this.intDoc).find((key) => {
