@@ -20,15 +20,11 @@ package org.hyperledger.oa.impl.web;
 import io.micronaut.context.annotation.Requires;
 import io.micronaut.context.annotation.Value;
 import io.micronaut.context.env.Environment;
-import io.micronaut.scheduling.annotation.Async;
 import lombok.extern.slf4j.Slf4j;
-import org.hyperledger.aries.AriesClient;
 import org.hyperledger.oa.config.runtime.RequiresWeb;
-import org.hyperledger.oa.impl.activity.VPManager;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import java.time.Duration;
 
 @Slf4j
 @Singleton
@@ -36,28 +32,16 @@ import java.time.Duration;
 @Requires(notEnv = { Environment.TEST })
 public class WebStartupTasks {
 
-    @Inject
-    private VPManager vpMgmt;
-
-    @Inject
-    private WebDidDocManager dicDocMgmt;
-
-    @Inject
-    private AriesClient ac;
-
     @Value("${oagent.host}")
-    private String host;
+    String host;
 
-    @Async
+    @Inject
+    WebDidDocManager dicDocMgmt;
+
     public void onServiceStartedEvent() {
         log.debug("Running web mode startup tasks...");
-        vpMgmt.getVerifiablePresentation().ifPresentOrElse(vp -> log.info("VP already exists, skipping: {}", host),
-                () -> {
-                    ac.statusWaitUntilReady(Duration.ofSeconds(60));
-                    log.info("Creating default did document for host: {}", host);
-                    dicDocMgmt.createIfNeeded(host);
-                    log.info("Creating default public profile for host: {}", host);
-                    vpMgmt.recreateVerifiablePresentation();
-                });
+
+        log.info("Creating did document for host: {}", host);
+        dicDocMgmt.createDidDocument(host);
     }
 }
