@@ -35,7 +35,8 @@ public class CreateCredDefRequest {
 
     private String tag;
 
-    private int revocationRegistrySize;
+    // we will use a runtime configuration to set a default size
+    // private int revocationRegistrySize;
 
     private boolean supportRevocation;
 
