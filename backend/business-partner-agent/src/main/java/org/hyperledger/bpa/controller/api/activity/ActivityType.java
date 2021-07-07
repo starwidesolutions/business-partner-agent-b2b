@@ -23,7 +23,13 @@ import com.google.gson.annotations.SerializedName;
 public enum ActivityType {
     @JsonProperty("connection_invitation")
     @SerializedName("connection_invitation")
-    CONNECTION_INVITATION;
+    CONNECTION_INVITATION,
+    @JsonProperty("credential_offer")
+    @SerializedName("credential_offer")
+    CREDENTIAL_OFFER,
+    @JsonProperty("proof_request")
+    @SerializedName("proof_request")
+    PROOF_REQUEST;
 
     ActivityType() {
     }
