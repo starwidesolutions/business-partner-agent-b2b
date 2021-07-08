@@ -27,9 +27,9 @@ public enum ActivityType {
     @JsonProperty("credential_offer")
     @SerializedName("credential_offer")
     CREDENTIAL_OFFER,
-    @JsonProperty("proof_request")
-    @SerializedName("proof_request")
-    PROOF_REQUEST;
+    @JsonProperty("presentation_exchange")
+    @SerializedName("presentation_exchange")
+    PRESENTATION_EXCHANGE;
 
     ActivityType() {
     }
