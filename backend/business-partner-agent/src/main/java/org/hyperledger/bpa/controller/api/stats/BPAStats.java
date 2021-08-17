@@ -35,4 +35,7 @@ public class BPAStats {
     private Long partners;
     /** Number of credentials */
     private Long credentials;
+
+    private DashboardCounts totals;
+    private DashboardCounts periodTotals;
 }
