@@ -22,4 +22,13 @@ public enum ExchangeVersion {
     V1,
     /** credential or proof exchange version 2 */
     V2
+    ;
+
+    public boolean isV1() {
+        return this.equals(ExchangeVersion.V1);
+    }
+
+    public boolean isV2() {
+        return this.equals(ExchangeVersion.V2);
+    }
 }
