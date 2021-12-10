@@ -27,5 +27,7 @@ public class ApiConstants {
 
     public static final String CREDENTIALS_V1 = "https://www.w3.org/2018/credentials/v1";
 
+    public static final String BBS_V1 = "https://w3id.org/security/bbs/v1";
+
     public static final String INDY_CREDENTIAL_SCHEMA = "https://raw.githubusercontent.com/iil-network/contexts/master/indycredential.jsonld";
 }
