@@ -17,17 +17,20 @@
  */
 package org.hyperledger.bpa.controller.api.issuer;
 
+import io.micronaut.core.annotation.Introspected;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import javax.annotation.Nonnull;
 import java.util.List;
 
 @Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Introspected
 public class CreateSchemaRequest {
     // BPA fields
     private String schemaLabel;
@@ -35,10 +38,13 @@ public class CreateSchemaRequest {
     private String defaultAttributeName;
 
     // aries schema fields...
+    @Nonnull
     private String schemaName;
 
+    @Nonnull
     private String schemaVersion;
 
+    @Nonnull
     private List<String> attributes;
 
 }
