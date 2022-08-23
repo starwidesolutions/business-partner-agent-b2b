@@ -9,7 +9,11 @@ Configuration:
         Pattern: "%d{HH:mm:ss.SSS} [%t] %-5level %c{1} - %replace{%msg}{[\r\n]+}{}%n"
 
   Loggers:
-    logger:
+    Root:
+      level: warn
+      AppenderRef:
+        ref: ConsolePatternAppender
+    Logger:
       - name: io.micronaut.context
         level: info
       - name: io.micronaut.security
@@ -28,8 +32,3 @@ Configuration:
         level: trace
       - name: org.hyperledger.aries.BaseClient # set to trace to debug rest request payload
         level: debug
-
-  Root:
-    level: warn
-    AppenderRef:
-      ref: LogToConsole
