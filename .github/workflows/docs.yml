@@ -33,7 +33,7 @@ jobs:
           git config --local user.name "business-partner-agent[bot]"
           git commit -s -m "[bot] docs generation"
       - name: Push changes
-        uses: ad-m/github-push-action@v0.6.0
+        uses: ad-m/github-push-action@v1.0.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: docs
